@@ -27,7 +27,7 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
  * Все твои кореша хотят попасть в Кузнецкий Сквад (Сквад)
  */
 
-@Autonomous(name="12 мячей")
+@Autonomous(name="4 * 3 = ")
 public class Auto12WithoutGate extends OpMode {
     private enum PathStates{
         START(new Pose(0, 72, 0)),
@@ -64,7 +64,7 @@ public class Auto12WithoutGate extends OpMode {
         }
     }
 
-    public static double shootingTime = 900;
+    public static double shootingTime = 700;
     private boolean is6 = false;
 
 
@@ -191,8 +191,8 @@ public class Auto12WithoutGate extends OpMode {
 
 
             TAKE2_TO_SCORE = follower.pathBuilder()
-                    .addPath(new BezierLine(FieldConstants.Red.GATE_OPEN,FieldConstants.Red.SCORE_POSE_GATE_FACED))
-                    .setLinearHeadingInterpolation(FieldConstants.Red.GATE_OPEN.getHeading(),FieldConstants.Red.SCORE_POSE_GATE_FACED.getHeading(),0.8)
+                    .addPath(new BezierLine(FieldConstants.Red.GATE_OPEN,FieldConstants.Red.SCORE_POSE))
+                    .setLinearHeadingInterpolation(FieldConstants.Red.GATE_OPEN.getHeading(),FieldConstants.Red.SCORE_POSE.getHeading(),0.8)
                     .setTValueConstraint(0.995)
                     .build();
 
@@ -200,8 +200,8 @@ public class Auto12WithoutGate extends OpMode {
             SCORE_TO_TAKE3 = follower.pathBuilder()
 
 
-                    .addPath(new BezierLine(FieldConstants.Red.SCORE_POSE_GATE_FACED,FieldConstants.Red.Take3.START))
-                    .setLinearHeadingInterpolation(FieldConstants.Red.SCORE_POSE_GATE_FACED.getHeading(),FieldConstants.Red.Take3.START.getHeading())
+                    .addPath(new BezierLine(FieldConstants.Red.SCORE_POSE,FieldConstants.Red.Take3.START))
+                    .setLinearHeadingInterpolation(FieldConstants.Red.SCORE_POSE.getHeading(),FieldConstants.Red.Take3.START.getHeading())
                     .setTValueConstraint(0.9)
 
                     .addPath(new BezierLine(FieldConstants.Red.Take3.START,FieldConstants.Red.Take3.FINAL))
@@ -231,7 +231,7 @@ public class Auto12WithoutGate extends OpMode {
         switch (pathState){
             case START:
                 if(!follower.isBusy()){
-                    follower.setMaxPower(0.7);
+                    follower.setMaxPower(1);
                     follower.followPath(START_TO_SCORE);
                     setPathState(PathStates.TO_SCORE_1);
                     niggantroller.intakeEpt(-1);
@@ -285,7 +285,7 @@ public class Auto12WithoutGate extends OpMode {
                 }
                 break;
             case TO_SCORE_3:
-                if(!follower.isBusy() && actionTimer.milliseconds()>1200){
+                if(!follower.isBusy() && actionTimer.milliseconds()>800){
                     setPathState(PathStates.TAKING_2);
                     follower.followPath(TAKE2_TO_SCORE);
                     niggantroller.toShootShooter(true);
